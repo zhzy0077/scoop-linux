@@ -47,8 +47,13 @@ Run `scoop <command> --help` for syntax and options. Add the selected Scoop root
 | import | `import <file-or-url>` |
 | checkup | `checkup` |
 | home | `home <app>` |
+| completions | `completions <shell>` (fish) |
 
 Use quotes for wildcard operands, for example `scoop update '*'`. `alias`, `create`, and `virustotal` report deferred unsupported features. `--global` and uninstall `--purge` report explicit unsupported-feature errors. The upstream `shim` command is excluded.
+
+### Shell completions
+
+`scoop completions fish` generates the complete script and installs it at `$XDG_CONFIG_HOME/fish/completions/scoop.fish` (default `~/.config/fish/completions/`); fish loads it on the next prompt. The command/option rules are fixed, so this is a one-time install with no refresh on scoop upgrades. Values are dynamic on every `<tab>`: available package names for `install`/`download`/`depends`/`info`/`cat`/`home`, installed apps for `uninstall`/`update`/`hold`/`unhold`/`reset`/`cleanup`/`prefix`/`cache`, and bucket names for `bucket rm`. This follows fish's own completion model (static rules plus command-substitution callbacks, as in `dnf.fish`): local state changes such as bucket updates or installs need no script changes. It uses only clap_complete's stable generator plus scoop's own hidden `__complete` protocol, with no upstream-unstable interface. Completion requests only read local state; they never refresh buckets, recover journals, or take locks. If the CLI ever gains a new command or option, re-run `scoop completions fish` once.
 
 ### Configuration and buckets
 

@@ -2,6 +2,7 @@ pub mod archive;
 pub mod buckets;
 pub mod cli;
 pub mod commands;
+pub mod completions;
 pub mod config;
 pub mod diagnostics;
 pub mod download;

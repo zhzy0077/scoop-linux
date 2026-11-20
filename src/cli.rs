@@ -105,6 +105,11 @@ pub enum Command {
     Checkup,
     /// Open a package homepage using xdg-open (phase 4)
     Home { app: String },
+    /// Install a shell completion script (fish)
+    Completions { shell: String },
+    /// Hidden completion callback used by generated fish rules
+    #[command(name = "__complete", hide = true)]
+    Complete { what: String },
     /// Deferred custom subcommands
     Alias {
         #[arg(trailing_var_arg = true, allow_hyphen_values = true)]

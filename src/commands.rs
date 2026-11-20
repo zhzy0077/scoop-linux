@@ -26,6 +26,12 @@ pub fn run(command: Command) -> Result<()> {
         println!();
         return Ok(());
     }
+    if let Command::Completions { shell } = command {
+        return crate::completions::install(&shell);
+    }
+    if let Command::Complete { what } = command {
+        return crate::completions::complete(&Config::load()?, &what);
+    }
     let mut config = Config::load()?;
     crate::journal::recover(&config)?;
     if matches!(
@@ -285,7 +291,9 @@ pub fn run(command: Command) -> Result<()> {
         Command::Alias { .. } => unsupported("alias"),
         Command::Create { .. } => unsupported("create"),
         Command::Virustotal { .. } => unsupported("virustotal"),
-        Command::Help { .. } => unreachable!(),
+        Command::Help { .. } | Command::Completions { .. } | Command::Complete { .. } => {
+            unreachable!()
+        }
     }
 }
 fn license(value: Option<&serde_json::Value>) -> String {
