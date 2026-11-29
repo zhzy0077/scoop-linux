@@ -301,8 +301,11 @@ pub fn validate_dependency(value: &str) -> Result<()> {
     Ok(())
 }
 pub fn is_archive(url: &str) -> Result<bool> {
-    let filename = crate::download::filename(url)?;
-    Ok([".zip", ".tar.gz", ".tar.xz", ".tgz"]
+    Ok(is_archive_filename(&crate::download::filename(url)?))
+}
+pub(crate) fn is_archive_filename(filename: &str) -> bool {
+    let filename = filename.to_ascii_lowercase();
+    [".zip", ".tar.gz", ".tar.xz", ".tar.zst", ".tgz"]
         .iter()
-        .any(|ext| filename.to_ascii_lowercase().ends_with(ext)))
+        .any(|ext| filename.ends_with(ext))
 }

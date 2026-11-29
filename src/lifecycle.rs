@@ -49,7 +49,7 @@ pub fn plan(
         for artifact in &target.artifacts {
             let filename = download::filename(&artifact.url)?;
             ensure!(
-                ![".7z", ".rar", ".msi", ".tar.bz2", ".tar.zst"]
+                ![".7z", ".rar", ".msi", ".tar.bz2"]
                     .iter()
                     .any(|ext| filename.ends_with(ext)),
                 "unsupported artifact format: {filename}"

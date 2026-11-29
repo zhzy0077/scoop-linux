@@ -37,7 +37,7 @@ Support the following options in the MVP, including their upstream short forms. 
 | `info` | `-v/--verbose` |
 | `export` | `-c/--config` |
 
-The MVP has an architecture-agnostic core and a shell-agnostic command interface, with portable CLI packages delivered as standalone binaries, ZIP, tar.gz, or tar.xz archives. Git is required to manage buckets.
+The MVP has an architecture-agnostic core and a shell-agnostic command interface, with portable CLI packages delivered as standalone binaries, ZIP, tar.gz, tar.xz, or tar.zst archives. Git is required to manage buckets.
 
 Detect the native host architecture; resolve the requested architecture in order of explicit `--arch`, `default_architecture`, then host architecture. Keep Scoop's `64bit`, `32bit`, and `arm64` names, normalizing unambiguous Linux aliases such as `x86_64`, `i686`, and `aarch64`. Treat 32-bit ARM as distinct from `arm64`. Permit additional canonical architecture keys, such as `riscv64`, without changing lifecycle code; these keys extend the upstream schema.
 

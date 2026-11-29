@@ -1,4 +1,7 @@
-use crate::{download::Downloaded, manifest::Artifact};
+use crate::{
+    download::Downloaded,
+    manifest::{Artifact, is_archive_filename},
+};
 use anyhow::{Context, Result, bail, ensure};
 use std::{
     collections::HashMap,
@@ -232,15 +235,17 @@ fn copy_tree(
 }
 pub fn extract(download: &Downloaded, artifact: &Artifact, stage: &Path) -> Result<()> {
     let filename = download.filename.to_ascii_lowercase();
-    if [".zip", ".tar.gz", ".tar.xz", ".tgz"]
-        .iter()
-        .any(|s| filename.ends_with(s))
-    {
+    if is_archive_filename(&filename) {
         let temp = tempfile::tempdir_in(stage.parent().context("stage parent")?)?;
         if filename.ends_with(".zip") {
             zip_extract(download.reader()?, temp.path())?;
         } else if filename.ends_with(".tar.xz") {
             tar_extract(xz2::read::XzDecoder::new(download.reader()?), temp.path())?;
+        } else if filename.ends_with(".tar.zst") {
+            tar_extract(
+                zstd::stream::read::Decoder::new(download.reader()?)?,
+                temp.path(),
+            )?;
         } else {
             tar_extract(
                 flate2::read::GzDecoder::new(download.reader()?),
